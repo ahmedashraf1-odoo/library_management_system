@@ -1,3 +1,8 @@
 <odoo>
+  <!-- Main Menu -->
+    <menuitem
+        id="library_management_root_menu"
+        name="Library"
+    />
 
 </odoo>
