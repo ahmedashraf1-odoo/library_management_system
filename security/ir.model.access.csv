@@ -1,3 +1,22 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_book_category_manager,book_category.manager,model_library_book_category,manager_library_group,1,1,1,1
+access_book_category_user,book_category.user,model_library_book_category,user_library_group,1,1,1,0
+access_book_manager,book.manager,model_library_book,manager_library_group,1,1,1,1
+access_book_user,book.user,model_library_book,user_library_group,1,1,1,0
+access_member_manager,member.manager,model_library_member,manager_library_group,1,1,1,1
+access_member_user,member.user,model_library_member,user_library_group,1,1,1,0
+access_borrowing_manager,borrowing.manager,model_library_borrowing,manager_library_group,1,1,1,1
+access_borrowing_user,borrowing.user,model_library_borrowing,user_library_group,1,1,1,0
+access_borrowing_line_manager,borrowing_line.manager,model_library_borrowing_line,manager_library_group,1,1,1,1
+access_borrowing_line_user,borrowing_line.user,model_library_borrowing_line,user_library_group,1,1,1,1
+access_fine_manager,fine.manager,model_library_fine,manager_library_group,1,1,1,1
+access_fine_user,fine.user,model_library_fine,user_library_group,1,1,1,0
+
+
+
+
+
+
+
 
 
