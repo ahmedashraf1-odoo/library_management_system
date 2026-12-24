@@ -9,14 +9,13 @@
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',
-        'data/website_menu_data.xml',
         'views/base_menu.xml',
-        'views/book.xml',
-        'views/book_category.xml',
-        'views/borrowing.xml',
-        'views/borrowing_line.xml',
-        'views/fine.xml',
-        'views/member.xml'
+        'views/book_view.xml',
+        'views/book_category_view.xml',
+        'views/borrowing_view.xml',
+        'views/borrowing_line_view.xml',
+        'views/fine_view.xml',
+        'views/member_view.xml'
 
 
     ],
