@@ -1,3 +1,20 @@
 <odoo>
+    <!-- Library Category -->
+    <record id="module_category_library" model="ir.module.category">
+        <field name="name">Library</field>
+    </record>
+
+    <!-- Librarian Group -->
+    <record id="user_library_group"  model="res.groups" >
+        <field name="name">Librarian</field>
+        <field name="category_id" ref="module_category_library"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <!-- Manager Library Group -->
+    <record id="manager_library_group" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="category_id" ref="module_category_library"/>
+        <field name="implied_ids" eval="[(4, ref('user_library_group'))]"/>
+    </record>
 
 </odoo>
