@@ -19,10 +19,6 @@
 
 
     ],
-    'assets': {
-        'web.assets_backend': [''
-                               ]
-    },
     'external_dependencies': {
         'python': ['xlsxwriter'],  # or 'openpyxl'
     },
