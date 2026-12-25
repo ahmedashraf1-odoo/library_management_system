@@ -1,3 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Book Tree View -->
+    <record id="view_library_book_tree" model="ir.ui.view">
+        <field name="name">library.book.tree</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <tree string="Books" decoration-danger="copies_available == 0">
+                <field name="name"/>
+                <field name="author"/>
+                <field name="category_id"/>
+                <field name="total_copies"/>
+                <field name="copies_available"/>
+            </tree>
+        </field>
+    </record>
 
+    <!-- Book Form View -->
+    <record id="view_library_book_form" model="ir.ui.view">
+        <field name="name">library.book.form</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <form string="Book">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_borrowings" type="object"
+                                class="oe_stat_button" icon="fa-book">
+                            <field name="borrowing_count" widget="statinfo" string="Borrowings"/>
+                        </button>
+                        <div class="oe_stat_button o_not_clickable" name="stat_available">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="copies_available"/> / <field name="total_copies"/>
+                                </span>
+                                <span class="o_stat_text">Available</span>
+                            </div>
+                        </div>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Book Title"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="author"/>
+                            <field name="isbn"/>
+                            <field name="category_id"/>
+                            <field name="publish_year"/>
+                        </group>
+                        <group>
+                            <field name="total_copies"/>
+                            <field name="borrowed_copies"/>
+                            <field name="copies_available"/>
+                            <field name="is_published" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="History" name="history">
+                            <field name="line_ids" readonly="1">
+                                <tree>
+                                    <field name="borrowing_id"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Book description..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Book Search View -->
+    <record id="view_library_book_search" model="ir.ui.view">
+        <field name="name">library.book.search</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <search string="Search Books">
+                <field name="name" string="Title, Author or ISBN"
+                        filter_domain="['|', '|', ('name', 'ilike', self), ('author', 'ilike', self), ('isbn', 'ilike', self)]"/>
+                <field name="author"/>
+                <field name="isbn"/>
+                <separator/>
+                <filter string="Available" name="available" domain="[('copies_available', '>', 0)]"/>
+                <filter string="Unavailable" name="unavailable" domain="[('copies_available', '&lt;=', 0)]"/>
+                <separator/>
+                <filter string="Published" name="published" domain="[('is_published', '=', True)]"/>
+                <filter string="Unpublished" name="unpublished" domain="[('is_published', '=', False)]"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Category" name="group_by_category" context="{'group_by': 'category_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Book Kanban View -->
+    <record id="view_library_book_kanban" model="ir.ui.view">
+        <field name="name">library.book.kanban</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <kanban string="Books">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="author"/>
+                <field name="category_id"/>
+                <field name="copies_available"/>
+                <field name="total_copies"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click d-flex">
+                            <div class="o_kanban_image me-2">
+                                <img t-att-src="kanban_image('library.book', 'image', record.id.raw_value)"
+                                        alt="Cover" class="o_image_64_contain"/>
+                            </div>
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <field name="name"/>
+                                </strong>
+                                <div class="text-muted">
+                                    <field name="author"/>
+                                </div>
+                                <div class="mt-1">
+                                    <span t-if="record.copies_available.raw_value > 0"
+                                            class="badge rounded-pill text-bg-success">
+                                        Available <field name="copies_available"/> / <field name="total_copies"/>
+                                    </span>
+                                    <span t-else="" class="badge rounded-pill text-bg-secondary">
+                                        Unavailable
+                                    </span>
+                                </div>
+                                <div class="text-muted mt-1">
+                                    <field name="category_id"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Book Action -->
+    <record id="action_library_book" model="ir.actions.act_window">
+        <field name="name">Books</field>
+        <field name="res_model">library.book</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first book
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_library_book"
+                name="Books"
+                parent="menu_library_catalog"
+                action="action_library_book"
+                sequence="10"
+                groups="user_library_group"/>
 </odoo>
