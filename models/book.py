@@ -16,7 +16,12 @@ class Book(models.Model):
     description = fields.Text(string="Description")
     is_published = fields.Boolean(string="Published", default=True)
     active = fields.Boolean(string="Active", default=True)
-
+    category_id = fields.Many2one(
+    "library.book.category",
+    string="Category",
+    ondelete="restrict",
+    index=True,
+)
     # === COPIES ===
     total_copies = fields.Integer(string="Total Copies", default=1)
     borrowed_copies = fields.Integer(
