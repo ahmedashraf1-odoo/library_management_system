@@ -9,6 +9,7 @@
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',
+        'data/website_menu_data.xml',
         'views/base_menu.xml',
         'views/book_view.xml',
         'views/book_category_view.xml',

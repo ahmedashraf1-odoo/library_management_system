@@ -1,3 +1,118 @@
 <odoo>
+<!-- Books of a Category Action -->
+    <record id="action_library_book_category_books" model="ir.actions.act_window">
+        <field name="name">Books</field>
+        <field name="res_model">library.book</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('category_id', '=', active_id)]</field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_library_book_category_tree" model="ir.ui.view">
+        <field name="name">library.book.category.tree</field>
+        <field name="model">library.book.category</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="book_count"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_library_book_category_form" model="ir.ui.view">
+        <field name="name">library.book.category.form</field>
+        <field name="model">library.book.category</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(action_library_book_category_books)d"
+                                type="action"
+                                class="oe_stat_button"
+                                icon="fa-book">
+                            <field name="book_count" widget="statinfo" string="Books"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Accounting"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Books">
+                            <field name="book_ids">
+                                <tree>
+                                    <field name="name"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Description">
+                            <field name="description" placeholder="Write a short description..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_library_book_category_kanban" model="ir.ui.view">
+        <field name="name">library.book.category.kanban</field>
+        <field name="model">library.book.category</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <field name="image" widget="image" options="{'size': [64, 64]}"/>
+                            <div><strong><field name="name"/></strong></div>
+                            <div><field name="description"/></div>
+                            <div>Books: <field name="book_count"/></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_library_book_category_search" model="ir.ui.view">
+        <field name="name">library.book.category.search</field>
+        <field name="model">library.book.category</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="name" string="Category Name" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Categories Action -->
+    <record id="action_library_book_category" model="ir.actions.act_window">
+        <field name="name">Categories</field>
+        <field name="res_model">library.book.category</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="view_library_book_category_search"/>
+    </record>
+
+    <!-- Categories Menu -->
+    <menuitem id="menu_library_book_category"
+            name="Categories"
+            parent="menu_library_catalog"
+            action="action_library_book_category"
+            sequence="10"/>
 
 </odoo>
