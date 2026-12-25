@@ -1,3 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
+
+    <record id="view_library_borrowing_form" model="ir.ui.view">
+        <field name="name">library.borrowing.form</field>
+        <field name="model">library.borrowing</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" string="Confirm" type="object"
+                            class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_return" string="Return" type="object"
+                            class="oe_highlight"
+                            invisible="state not in ('borrowed', 'overdue')"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state != 'draft'"/>
+                    <button name="action_reset_draft" string="Reset to Draft"
+                            type="object" invisible="state != 'cancelled'"/>
+
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,borrowed,overdue,returned"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_books" type="object"
+                                class="oe_stat_button" icon="fa-book">
+                            <field name="books_count" widget="statinfo" string="Books"/>
+                        </button>
+                        <!-- AFTER-MERGE (fine): uncomment
+                        <button name="action_view_fines" type="object"
+                                class="oe_stat_button" icon="fa-money">
+                            <field name="fine_count" widget="statinfo" string="Fines"/>
+                        </button>
+                        -->
+                    </div>
+                    <widget name="web_ribbon" title="Overdue" bg_color="text-bg-danger"
+                            invisible="state != 'overdue'"/>
+                    <widget name="web_ribbon" title="Returned" bg_color="text-bg-success"
+                            invisible="state != 'returned'"/>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="member_id" readonly="state != 'draft'"/>
+                            <field name="user_id" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="borrow_date" readonly="state != 'draft'"/>
+                            <field name="due_date"/>
+                            <field name="return_date"/>
+                            <field name="days_late" decoration-danger="days_late &gt; 0"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Books" name="books">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <tree editable="bottom">
+                                    <field name="book_id"
+                                           domain="[('copies_available', '&gt;', 0)]"/>
+                                    <!-- CHECK-BOOK: uncomment with the Python fields
+                                    <field name="author"/>
+                                    <field name="category_id"/>
+                                    <field name="isbn"/>
+                                    -->
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" readonly="state != 'draft'"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_library_borrowing_tree" model="ir.ui.view">
+        <field name="name">library.borrowing.tree</field>
+        <field name="model">library.borrowing</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="state == 'overdue'"
+                  decoration-muted="state in ('returned', 'cancelled')">
+                <field name="name"/>
+                <field name="member_id"/>
+                <field name="borrow_date"/>
+                <field name="due_date"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'borrowed'"
+                       decoration-danger="state == 'overdue'"
+                       decoration-success="state == 'returned'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_library_borrowing_search" model="ir.ui.view">
+        <field name="name">library.borrowing.search</field>
+        <field name="model">library.borrowing</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="member_id"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="borrowed" string="Borrowed" domain="[('state', '=', 'borrowed')]"/>
+                <filter name="overdue" string="Overdue" domain="[('state', '=', 'overdue')]"/>
+                <filter name="returned" string="Returned" domain="[('state', '=', 'returned')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_member" string="Member" context="{'group_by': 'member_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_library_borrowing" model="ir.actions.act_window">
+        <field name="name">Borrowings</field>
+        <field name="res_model">library.borrowing</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_library_borrowing" name="Borrowings"
+              parent="menu_library_operations"
+              action="action_library_borrowing" sequence="10"/>
 
 </odoo>
