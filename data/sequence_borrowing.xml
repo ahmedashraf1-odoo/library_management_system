@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_library_borrowing" model="ir.sequence">
+        <field name="name">Library Borrowing</field>
+        <field name="code">library.borrowing</field>
+        <field name="prefix">BOR/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>
