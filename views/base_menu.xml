@@ -4,5 +4,5 @@
         id="library_management_root_menu"
         name="Library"
     />
-
+    <menuitem id="menu_library_catalog" name="Catalog" parent="library_management_root_menu"/>
 </odoo>
