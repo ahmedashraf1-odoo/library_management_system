@@ -1,3 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
+
+    <!-- Member Tree View -->
+    <record id="view_library_member_tree" model="ir.ui.view">
+        <field name="name">library.member.tree</field>
+        <field name="model">library.member</field>
+        <field name="arch" type="xml">
+            <tree string="Members" decoration-muted="state == 'suspended'"
+                  decoration-danger="unpaid_fine_total > 0">
+                <field name="member_no"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="end_membership"/>
+                <field name="borrowed_count"/>
+                <field name="unpaid_fine_total"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'active'"
+                       decoration-danger="state == 'suspended'"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Member Form View -->
+    <record id="view_library_member_form" model="ir.ui.view">
+        <field name="name">library.member.form</field>
+        <field name="model">library.member</field>
+        <field name="arch" type="xml">
+            <form string="Member">
+                <header>
+                    <button name="action_suspend" type="object" string="Suspend"
+                            invisible="state != 'active'"/>
+                    <button name="action_activate" type="object" string="Reactivate"
+                            invisible="state != 'suspended'"/>
+                    <button name="action_grant_portal_access" type="object"
+                            string="Grant Portal Access" invisible="not email"/>
+                    <field name="state" widget="statusbar" statusbar_visible="active,suspended"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <div class="oe_stat_button o_not_clickable">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="borrowed_count"/> / <field name="books_max" readonly="1"/>
+                                </span>
+                                <span class="o_stat_text">Books Now</span>
+                            </div>
+                        </div>
+                        <button name="action_view_borrowings" type="object"
+                                class="oe_stat_button" icon="fa-bars" string="Borrowings"/>
+                    </div>
+                    <widget name="web_ribbon" title="Suspended" bg_color="text-bg-danger"
+                            invisible="state != 'suspended'"/>
+                    <div class="alert alert-danger" role="alert"
+                         invisible="state != 'suspended'">
+                        This member is suspended. Borrowings cannot be confirmed.
+                    </div>
+                    <div class="alert alert-danger" role="alert"
+                         invisible="unpaid_fine_total &lt;= 0">
+                        <i class="fa fa-exclamation-triangle me-2"/>
+                        Unpaid fines: <strong><field name="unpaid_fine_total" readonly="1" class="oe_inline"/> EGP</strong>.
+                        This member cannot borrow until they are paid.
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="Member"/>
+                        <h1>
+                            <field name="name" placeholder="Member Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="member_no"/>
+                            <field name="email" widget="email"/>
+                            <field name="phone" widget="phone"/>
+                        </group>
+                        <group>
+                            <field name="date_join"/>
+                            <field name="end_membership"/>
+                            <field name="books_max"/>
+                            <field name="partner_id" string="Portal Access"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Borrowings" name="borrowings">
+                            <field name="borrowing_ids" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Member Search View -->
+    <record id="view_library_member_search" model="ir.ui.view">
+        <field name="name">library.member.search</field>
+        <field name="model">library.member</field>
+        <field name="arch" type="xml">
+            <search string="Search Members">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="member_no"/>
+                <filter string="Suspended" name="suspended"
+                        domain="[('state', '=', 'suspended')]"/>
+                <filter string="Membership Expired" name="expired"
+                        domain="[('end_membership', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="group_by_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Member Action -->
+    <record id="action_library_member" model="ir.actions.act_window">
+        <field name="name">Members</field>
+        <field name="res_model">library.member</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first member
+            </p>
+        </field>
+    </record>
+
+    <!-- Member Menu (parent is temporary until menu_library_members exists) -->
+    <menuitem id="menu_library_member"
+              name="Members"
+              parent="library_management_root_menu"
+              action="action_library_member"
+              sequence="20"
+              groups="user_library_group"/>
 
 </odoo>
