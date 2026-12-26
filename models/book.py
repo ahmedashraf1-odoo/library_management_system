@@ -36,6 +36,11 @@ class Book(models.Model):
     line_ids = fields.One2many(
         "library.borrowing.line", "book_id", string="Borrowing History"
     )
+    borrowing_ids = fields.Many2many(
+        "library.borrowing",
+        string="Borrowing History",
+        compute="_compute_borrowing_ids",
+    )
     borrowing_count = fields.Integer(
         string="Borrowings", compute="_compute_borrowing_count"
     )
@@ -53,6 +58,11 @@ class Book(models.Model):
             )
             record.borrowed_copies = len(borrowed_lines)
             record.copies_available = record.total_copies - record.borrowed_copies
+
+    @api.depends("line_ids.borrowing_id")
+    def _compute_borrowing_ids(self):
+        for record in self:
+            record.borrowing_ids = record.line_ids.borrowing_id
 
     @api.depends("line_ids")
     def _compute_borrowing_count(self):
