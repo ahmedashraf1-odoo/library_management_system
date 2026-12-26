@@ -33,7 +33,7 @@
                             <i class="o_button_icon fa fa-check-square-o"/>
                             <div class="o_field_widget o_stat_info">
                                 <span class="o_stat_value">
-                                    <field name="copies_available"/> / <field name="total_copies"/>
+                                    <field name="copies_available" readonly="1"/> / <field name="total_copies" readonly="1"/>
                                 </span>
                                 <span class="o_stat_text">Available</span>
                             </div>
