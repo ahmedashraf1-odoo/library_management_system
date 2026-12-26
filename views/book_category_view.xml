@@ -115,6 +115,7 @@
             <search>
                 <field name="name"/>
                 <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <filter name="name" string="Category Name" domain="[('active', '=', False)]"/>
             </search>
         </field>
     </record>
