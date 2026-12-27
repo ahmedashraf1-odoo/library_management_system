@@ -29,7 +29,7 @@
                     <widget name="web_ribbon" title="Waived" bg_color="text-bg-warning" invisible="state != 'waived'"/>
                     <div class="oe_title">
                     <h1>
-                    <field name="name"/>
+                        <field name="name"/>
                     </h1>
                     </div>
                     <group>
@@ -57,19 +57,22 @@
         <field name="model">library.fine</field>
         <field name="arch" type="xml">
         <search>
-        <field name="name"/>
-        <field name="member_id"/>
-        <field name="borrowing_id"/>
-        <filter name="unpaid" string="Unpaid" domain="[('state', '=', 'unpaid')]"/>
-        <filter name="paid" string="Paid" domain="[('state', '=', 'paid')]"/>
-        <filter name="waived" string="Waived" domain="[('state', '=', 'waived')]"/>
-        <group expand="0" string="Group By">
-        <filter name="group_member" string="Member" context="{'group_by': 'member_id'}"/>
-        <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
-        </group>
+            <field name="name"/>
+            <field name="member_id"/>
+            <field name="borrowing_id"/>
+
+            <filter name="unpaid" string="Unpaid" domain="[('state', '=', 'unpaid')]"/>
+            <filter name="paid" string="Paid" domain="[('state', '=', 'paid')]"/>
+            <filter name="waived" string="Waived" domain="[('state', '=', 'waived')]"/>
+
+            <group expand="0" string="Group By">
+                <filter name="group_member" string="Member" context="{'group_by': 'member_id'}"/>
+                <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+            </group>
         </search>
         </field>
     </record>
+
     <record id="action_library_fine" model="ir.actions.act_window">
         <field name="name">Fines</field>
         <field name="res_model">library.fine</field>

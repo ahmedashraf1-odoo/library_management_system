@@ -29,3 +29,18 @@ class BookCategory(models.Model):
         for category in self:
             category.total_copies = sum(category.book_ids.mapped('total_copies'))
             category.copies_available = sum(category.book_ids.mapped('copies_available'))
+
+
+    #**** Smart Button Action
+
+    def action_view_books(self):
+        self.ensure_one()
+
+        return {
+            'type':'ir.actions.act_window',
+            'name':'Books',
+            'res_model':'library.book',
+            'view_mode': 'tree,form',
+            'domain':[('category_id', '=', self.id)],
+            'context':{'default_category_id':self.id}
+        }

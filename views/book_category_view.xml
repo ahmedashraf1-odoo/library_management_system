@@ -1,26 +1,4 @@
 <odoo>
-
-    <!--  Books Category List -->
-    <record id="view_library_book_category_books_tree" model="ir.ui.view">
-        <field name="name">library.book.category.books.tree</field>
-        <field name="model">library.book</field>
-        <field name="priority">99</field>
-        <field name="arch" type="xml">
-            <tree create="0" edit="0" delete="0">
-                <field name="name"/>
-            </tree>
-        </field>
-    </record>
-
-    <!--  Books of a Category Action -->
-    <record id="action_library_book_category_books" model="ir.actions.act_window">
-        <field name="name">Books</field>
-        <field name="res_model">library.book</field>
-        <field name="view_mode">tree,form</field>
-        <field name="view_id" ref="view_library_book_category_books_tree"/>
-        <field name="domain">[('category_id', '=', active_id)]</field>
-    </record>
-
     <!-- Tree View -->
     <record id="view_library_book_category_tree" model="ir.ui.view">
         <field name="name">library.book.category.tree</field>
@@ -42,11 +20,11 @@
             <form>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="%(action_library_book_category_books)d"
-                                type="action"
+                        <button name="action_view_books"
+                                type="object"
                                 class="oe_stat_button"
                                 icon="fa-book"
-                                invisible="not book_count">
+                                invisible="book_count == 0">
                             <field name="book_count" widget="statinfo" string="Books"/>
                         </button>
                     </div>
@@ -60,16 +38,14 @@
                         <group>
                             <field name="active" widget="boolean_toggle"/>
                         </group>
-                        <group>
-                            <field name="total_copies"/>
-                            <field name="copies_available"/>
-                        </group>
                     </group>
                     <notebook>
                         <page string="Books">
                             <field name="book_ids" readonly="1">
                                 <tree>
                                     <field name="name"/>
+                                    <field name="author"/>
+                                    <field name="total_copies"/>
                                 </tree>
                             </field>
                         </page>
