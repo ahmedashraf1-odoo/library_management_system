@@ -25,13 +25,15 @@
                     <field name="active" invisible="1"/>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_view_borrowings" type="object"
-                                class="oe_stat_button" icon="fa-book">
+                                class="oe_stat_button" icon="fa-book"
+                                invisible="borrowing_count == 0">
                             <field name="borrowing_count" widget="statinfo" string="Borrowings"/>
                         </button>
                         <div class="oe_stat_button o_not_clickable" name="stat_available">
+                            <i class="o_button_icon fa fa-check-square-o"/>
                             <div class="o_field_widget o_stat_info">
                                 <span class="o_stat_value">
-                                    <field name="copies_available"/> / <field name="total_copies"/>
+                                    <field name="copies_available" readonly="1"/> / <field name="total_copies" readonly="1"/>
                                 </span>
                                 <span class="o_stat_text">Available</span>
                             </div>
@@ -61,10 +63,13 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="History" name="history">
-                            <field name="line_ids" readonly="1">
-                                <tree>
-                                    <field name="borrowing_id"/>
+                        <page string="Borrowing History" name="history">
+                            <field name="borrowing_ids" readonly="1" no_open="1">
+                                <tree create="false" edit="false" delete="false">
+                                    <field name="name" string="Borrowing"/>
+                                    <field name="member_id"/>
+                                    <field name="borrow_date"/>
+                                    <field name="due_date"/>
                                     <field name="state"/>
                                 </tree>
                             </field>

@@ -9,21 +9,22 @@ class Book(models.Model):
 
     # === CORE FIELDS ===
     name = fields.Char(string="Book Title", required=True, index=True)
-    isbn = fields.Char(string="ISBN", copy=False)
-    author = fields.Char(string="Author")
+    isbn = fields.Char(string="ISBN", copy=False, required=True)
+    author = fields.Char(string="Author", required=True)
     publish_year = fields.Integer(string="Publish Year")
     image = fields.Image(string="Cover", max_width=1024, max_height=1024)
     description = fields.Text(string="Description")
     is_published = fields.Boolean(string="Published", default=True)
     active = fields.Boolean(string="Active", default=True)
     category_id = fields.Many2one(
-    "library.book.category",
-    string="Category",
-    ondelete="restrict",
-    index=True,
-)
+        "library.book.category",
+        string="Category",
+        required=True,
+        ondelete="restrict",
+        index=True,
+    )
     # === COPIES ===
-    total_copies = fields.Integer(string="Total Copies", default=1)
+    total_copies = fields.Integer(string="Total Copies", default=1, required=True)
     borrowed_copies = fields.Integer(
         string="Borrowed Copies", compute="_compute_copies", store=True
     )
@@ -34,6 +35,11 @@ class Book(models.Model):
     # book_id on the line is owned by Sayed (ondelete="restrict" lives there)
     line_ids = fields.One2many(
         "library.borrowing.line", "book_id", string="Borrowing History"
+    )
+    borrowing_ids = fields.Many2many(
+        "library.borrowing",
+        string="Borrowing History",
+        compute="_compute_borrowing_ids",
     )
     borrowing_count = fields.Integer(
         string="Borrowings", compute="_compute_borrowing_count"
@@ -52,6 +58,11 @@ class Book(models.Model):
             )
             record.borrowed_copies = len(borrowed_lines)
             record.copies_available = record.total_copies - record.borrowed_copies
+
+    @api.depends("line_ids.borrowing_id")
+    def _compute_borrowing_ids(self):
+        for record in self:
+            record.borrowing_ids = record.line_ids.borrowing_id
 
     @api.depends("line_ids")
     def _compute_borrowing_count(self):
