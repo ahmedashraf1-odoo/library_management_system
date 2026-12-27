@@ -1,0 +1,11 @@
+<odoo>
+    <data noupdate="1">
+        <record id="seq_library_fine" model="ir.sequence">
+            <field name="name">Library Fine</field>
+            <field name="code">library.fine</field>
+            <field name="prefix">FINE/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

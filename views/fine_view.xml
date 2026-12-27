@@ -1,3 +1,84 @@
 <odoo>
+     <record id="view_library_fine_tree" model="ir.ui.view">
+        <field name="name">library.fine.tree</field>
+        <field name="model">library.fine</field>
+        <field name="arch" type="xml">
+            <tree create="0" decoration-danger="state == 'unpaid'">
+                <field name="name"/>
+                <field name="borrowing_id"/>
+                <field name="member_id"/>
+                <field name="days_late"/>
+                <field name="amount" sum="Total"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
 
+    <record id="view_library_fine_form" model="ir.ui.view">
+        <field name="name">library.fine.form</field>
+        <field name="model">library.fine</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_pay" string="Pay" type="object" class="btn-primary" invisible="state != 'unpaid'"/>
+                    <button name="action_waive" string="Waive" type="object" invisible="state != 'unpaid'" groups="library_management_system.manager_library_group"/>
+                    <field name="state" widget="statusbar" statusbar_visible="unpaid,paid,waived"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Paid" bg_color="text-bg-success" invisible="state != 'paid'"/>
+                    <widget name="web_ribbon" title="Waived" bg_color="text-bg-warning" invisible="state != 'waived'"/>
+                    <div class="oe_title">
+                    <h1>
+                    <field name="name"/>
+                    </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="borrowing_id"/>
+                            <field name="member_id"/>
+                            <field name="days_late"/>
+                            <field name="books_count"/>
+                        </group>
+                        <group>
+                            <field name="rate"/>
+                            <field name="amount"/>
+                            <field name="date_paid"/>
+                            <field name="note" readonly="state != 'unpaid'" placeholder="Required to waive"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="view_library_fine_search" model="ir.ui.view">
+        <field name="name">library.fine.search</field>
+        <field name="model">library.fine</field>
+        <field name="arch" type="xml">
+        <search>
+        <field name="name"/>
+        <field name="member_id"/>
+        <field name="borrowing_id"/>
+        <filter name="unpaid" string="Unpaid" domain="[('state', '=', 'unpaid')]"/>
+        <filter name="paid" string="Paid" domain="[('state', '=', 'paid')]"/>
+        <filter name="waived" string="Waived" domain="[('state', '=', 'waived')]"/>
+        <group expand="0" string="Group By">
+        <filter name="group_member" string="Member" context="{'group_by': 'member_id'}"/>
+        <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+        </group>
+        </search>
+        </field>
+    </record>
+    <record id="action_library_fine" model="ir.actions.act_window">
+        <field name="name">Fines</field>
+        <field name="res_model">library.fine</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem id="menu_library_fine"
+              name="Fines"
+              parent="menu_library_operations"
+              action="action_library_fine"
+              sequence="20"
+    />
 </odoo>

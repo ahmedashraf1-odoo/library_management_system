@@ -1,0 +1,38 @@
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.library</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Library" name="management_library" groups="library_management_system.manager_library_group">
+                    <block title="Borrowing rules">
+                        <setting string="Loan period" help="Days a member can keep the books.">
+                            <field name="library_loan_days"/>
+                        </setting>
+                        <setting string="Maximum books per member" help="Books a member can hold at the same time.">
+                            <field name="library_max_books"/>
+                        </setting>
+                        <setting string="Fine per day" help="Charged for each book, for each day it is returned late.">
+                            <field name="library_fine_per_day"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_library_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'library_management_system'}</field>
+    </record>
+    <menuitem id="menu_library_settings"
+              name="Settings"
+              parent="menu_library_config"
+              action="action_library_settings"
+              sequence="10"
+              groups="library_management_system.manager_library_group"
+    />
+</odoo>

@@ -11,6 +11,8 @@ class BorrowingLine(models.Model):
 
     state = fields.Selection(related='borrowing_id.state', store=True)
     member_id = fields.Many2one(related='borrowing_id.member_id', store=True)
+    borrow_date = fields.Date(related='borrowing_id.borrow_date',store=True)
+    due_date = fields.Date(related='borrowing_id.due_date',store=True)
 
 
     # CHECK-BOOK: match names and types with library.book, then uncomment

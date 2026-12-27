@@ -11,7 +11,7 @@ access_borrowing_line_manager,borrowing_line.manager,model_library_borrowing_lin
 access_borrowing_line_user,borrowing_line.user,model_library_borrowing_line,user_library_group,1,1,1,1
 access_fine_manager,fine.manager,model_library_fine,manager_library_group,1,1,1,1
 access_fine_user,fine.user,model_library_fine,user_library_group,1,1,1,0
-
+access_library_fine_waive_wizard,access_library_fine_waive_wizard,model_library_fine_waive_wizard,library_management_system.manager_library_group,1,1,1,1
 
 
 

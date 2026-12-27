@@ -10,4 +10,12 @@
     name="Operations"
     parent="library_management_root_menu"
     />
+
+    <menuitem id="menu_library_config"
+              name="Configuration"
+              parent="library_management_root_menu"
+              sequence="50"
+              groups="library_management_system.manager_library_group"
+    />
+
 </odoo>

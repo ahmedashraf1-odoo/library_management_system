@@ -36,11 +36,11 @@ class Book(models.Model):
     line_ids = fields.One2many(
         "library.borrowing.line", "book_id", string="Borrowing History"
     )
-    borrowing_ids = fields.Many2many(
-        "library.borrowing",
-        string="Borrowing History",
-        compute="_compute_borrowing_ids",
-    )
+    # borrowing_ids = fields.Many2many(
+    #     "library.borrowing",
+    #     string="Borrowing History",
+    #     compute="_compute_borrowing_ids",
+    # )
     borrowing_count = fields.Integer(
         string="Borrowings", compute="_compute_borrowing_count"
     )
