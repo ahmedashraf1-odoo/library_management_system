@@ -17,6 +17,7 @@
         'data/settings_data.xml',
         'data/cron_reminder.xml',
         'data/mail_template.xml',
+        'reports/borrowing_slip.xml',
         'data/cron.xml',
         'wizards/views/library_fine_waive_wizard_view.xml',
         'views/book_category_view.xml',
