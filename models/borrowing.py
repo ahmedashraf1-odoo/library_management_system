@@ -34,8 +34,8 @@ class Borrowing(models.Model):
     note = fields.Text()
 
     # AFTER-MERGE (fine model): uncomment
-    # fine_ids = fields.One2many('library.fine', 'borrowing_id', string='Fines')
-    # fine_count = fields.Integer(compute='_compute_fine_count')
+    fine_ids = fields.One2many('library.fine', 'borrowing_id', string='Fines')
+    fine_count = fields.Integer(compute='_compute_fine_count')
 
     # ---------- Compute ----------
     @api.depends('borrow_date')
@@ -62,10 +62,10 @@ class Borrowing(models.Model):
                 max(0, (end - rec.due_date).days) if rec.due_date else 0)
 
     # AFTER-MERGE (fine model): uncomment
-    # @api.depends('fine_ids')
-    # def _compute_fine_count(self):
-    #     for rec in self:
-    #         rec.fine_count = len(rec.fine_ids)
+    @api.depends('fine_ids')
+    def _compute_fine_count(self):
+        for rec in self:
+            rec.fine_count = len(rec.fine_ids)
 
     def _compute_access_url(self):
         super()._compute_access_url()
@@ -159,12 +159,12 @@ class Borrowing(models.Model):
         }
 
     # AFTER-MERGE (fine views): uncomment
-    # def action_view_fines(self):
-    #     self.ensure_one()
-    #     action = self.env['ir.actions.actions']._for_xml_id(
-    #         'management_library.action_library_fine')
-    #     action['domain'] = [('borrowing_id', '=', self.id)]
-    #     return action
+    def action_view_fines(self):
+        self.ensure_one()
+        action = self.env['ir.actions.actions']._for_xml_id(
+            'library_management_system.action_library_fine')
+        action['domain'] = [('borrowing_id', '=', self.id)]
+        return action
 
     # ---------- Cron ----------
     @api.model

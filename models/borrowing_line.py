@@ -13,12 +13,12 @@ class BorrowingLine(models.Model):
     member_id = fields.Many2one(related='borrowing_id.member_id', store=True)
     borrow_date = fields.Date(related='borrowing_id.borrow_date',store=True)
     due_date = fields.Date(related='borrowing_id.due_date',store=True)
-
+    # borrow_date = fields.Date(default=fields.Date.context_today, required=True) 
 
     # CHECK-BOOK: match names and types with library.book, then uncomment
-    # author = fields.Char(related='book_id.author')
-    # category_id = fields.Many2one(related='book_id.category_id')
-    # isbn = fields.Char(related='book_id.isbn')
+    author = fields.Char(related='book_id.author')
+    category_id = fields.Many2one(related='book_id.category_id')
+    isbn = fields.Char(related='book_id.isbn')
 
 
     _sql_constraints = [
