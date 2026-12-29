@@ -53,6 +53,12 @@ class Member(models.Model):
         # Temporary: finish this after the fine model is ready
         for record in self:
             record.unpaid_fine_total = 0.0
+#
+    # @api.depends('borrowing_ids.fine_ids.state', 'borrowing_ids.fine_ids.amount')
+    # def _compute_unpaid_fine_total(self):
+    #     for record in self:
+    #         unpaid = record.borrowing_ids.fine_ids.filtered(lambda f: f.state == 'unpaid')
+    #         record.unpaid_fine_total = sum(unpaid.mapped('amount'))
 
     # === CRUD ===
     @api.model_create_multi

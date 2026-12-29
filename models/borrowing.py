@@ -159,12 +159,12 @@ class Borrowing(models.Model):
         }
 
     # AFTER-MERGE (fine views): uncomment
-    # def action_view_fines(self):
-    #     self.ensure_one()
-    #     action = self.env['ir.actions.actions']._for_xml_id(
-    #         'management_library.action_library_fine')
-    #     action['domain'] = [('borrowing_id', '=', self.id)]
-    #     return action
+    def action_view_fines(self):
+        self.ensure_one()
+        action = self.env['ir.actions.actions']._for_xml_id(
+            'library_management_system.action_library_fine')
+        action['domain'] = [('borrowing_id', '=', self.id)]
+        return action
 
     # ---------- Cron ----------
     @api.model

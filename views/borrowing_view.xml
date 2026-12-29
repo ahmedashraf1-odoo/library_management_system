@@ -26,14 +26,14 @@
                                 class="oe_stat_button" icon="fa-book">
                             <field name="books_count" widget="statinfo" string="Books"/>
                         </button>
-                        <!-- AFTER-MERGE (fine): uncomment 
+                                 <!-- AFTER-MERGE (fine): uncomment  -->
                         <button name="action_view_fines" type="object"
                                 class="oe_stat_button" icon="fa-money">
                             <field name="fine_count" widget="statinfo" string="Fines"/>
                         </button>
-                            -->
+
                     </div>
-                    <widget name="web_ribbon" title="Overdue" bg_color="text    -bg-danger"
+                    <widget name="web_ribbon" title="Overdue" bg_color="text-bg-danger"
                             invisible="state != 'overdue'"/>
                     <widget name="web_ribbon" title="Returned" bg_color="text-bg-success"
                             invisible="state != 'returned'"/>
