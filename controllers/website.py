@@ -37,7 +37,12 @@ class LibraryWebsite(http.Controller):
             }
         )
 
-    @http.route('/library', type='http', auth='public', website=True)
+    @http.route(
+    ['/library', '/library/page/<int:page>'],
+    type='http',
+    auth='public',
+    website=True
+    )
     def library_books(self, page=1, **kwargs):
 
         search_term = (kwargs.get('q') or '').strip()
