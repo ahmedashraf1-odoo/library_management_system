@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cron_library_reminder" model="ir.cron">
+        <field name="name">Library: Send Return Reminders</field>
+        <field name="model_id" ref="model_library_borrowing"/>
+        <field name="state">code</field>
+        <field name="code">
+today = datetime.date.today()
+start_of_day = datetime.datetime.combine(today, datetime.time.min)
+template = env.ref('library_management_system.mail_template_library_reminder')
+
+borrowings = model.search([
+    ('state', '=', 'borrowed'),
+    ('due_date', '=', today + datetime.timedelta(days=1)),
+    ('member_id.email', '!=', False),
+])
+
+for borrowing in borrowings:
+    already_sent = env['mail.mail'].search_count([
+        ('model', '=', 'library.borrowing'),
+        ('res_id', '=', borrowing.id),
+        ('subject', '=like', 'Reminder:%'),
+        ('create_date', '>=', start_of_day),
+    ])
+    if not already_sent:
+        template.send_mail(borrowing.id)
+        </field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+    </record>
+</odoo>
