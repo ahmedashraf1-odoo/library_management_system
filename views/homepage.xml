@@ -1,0 +1,225 @@
+<odoo>
+
+    <template id="library_homepage" name="Library Homepage">
+        <t t-call="website.layout">
+
+            <link rel="stylesheet"
+                  href="/library_management_system/static/src/css/library_website.css"/>
+
+            <div id="wrap" class="library-home">
+
+                <!-- Hero -->
+                <section class="library-hero">
+                    <div class="container">
+                        <div class="row align-items-center">
+
+                            <div class="col-lg-7">
+                                <span class="library-eyebrow">
+                                    YOUR NEXT CHAPTER STARTS HERE
+                                </span>
+
+                                <h1>
+                                    Discover a world<br/>
+                                    <span>between the pages.</span>
+                                </h1>
+
+                                <p class="library-hero-text">
+                                    Explore our collection of books,
+                                    find new perspectives, and let every
+                                    page take you somewhere new.
+                                </p>
+
+                                <div class="library-hero-actions">
+                                    <a href="/library"
+                                       class="library-btn library-btn-primary">
+                                        Explore Collection
+                                        <i class="fa fa-arrow-right ms-2"/>
+                                    </a>
+
+                                    <a href="#featured"
+                                       class="library-text-link">
+                                        Discover featured books
+                                    </a>
+                                </div>
+
+                                <div class="library-stat">
+                                    <strong>
+                                        <t t-esc="total_books"/>
+                                    </strong>
+                                    <span>Books waiting to be discovered</span>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-5">
+                                <div class="library-hero-art">
+                                    <div class="hero-decoration hero-decoration-one"/>
+                                    <div class="hero-decoration hero-decoration-two"/>
+
+                                    <div class="hero-book hero-book-back">
+                                        <span>THE ART OF</span>
+                                        <strong>READING</strong>
+                                    </div>
+
+                                    <div class="hero-book hero-book-front">
+                                        <span>A WORLD OF</span>
+                                        <strong>STORIES</strong>
+                                        <small>OPEN A BOOK. OPEN YOUR MIND.</small>
+                                    </div>
+
+                                    <div class="hero-art-caption">
+                                        EST. FOR THE LOVE OF BOOKS
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Categories -->
+                <section class="library-section">
+                    <div class="container">
+
+                        <div class="library-section-heading">
+                            <div>
+                                <span class="library-eyebrow">
+                                    FIND YOUR INTEREST
+                                </span>
+                                <h2>Explore by category</h2>
+                            </div>
+
+                            <a href="/library" class="library-view-link">
+                                View all books
+                                <i class="fa fa-arrow-right ms-2"/>
+                            </a>
+                        </div>
+
+                        <div class="row g-3">
+                            <t t-foreach="categories" t-as="category">
+                                <div class="col-6 col-md-4 col-lg-2">
+                                    <a t-att-href="'/library?cat=%s' % category.id"
+                                       class="library-category-card">
+                                        <span class="category-icon">
+                                            <i class="fa fa-book"/>
+                                        </span>
+                                        <strong>
+                                            <t t-esc="category.name"/>
+                                        </strong>
+                                        <span>Explore collection</span>
+                                    </a>
+                                </div>
+                            </t>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Featured Books -->
+                <section id="featured" class="library-featured-section">
+                    <div class="container">
+
+                        <div class="library-section-heading">
+                            <div>
+                                <span class="library-eyebrow">
+                                    HANDPICKED FOR YOU
+                                </span>
+                                <h2>Featured collection</h2>
+                                <p>
+                                    A few good reads to get you started.
+                                </p>
+                            </div>
+
+                            <a href="/library" class="library-view-link">
+                                Browse the library
+                                <i class="fa fa-arrow-right ms-2"/>
+                            </a>
+                        </div>
+
+                        <div class="row g-4">
+
+                            <t t-foreach="featured_books" t-as="book">
+                                <div class="col-6 col-md-6 col-lg-3">
+
+                                    <a t-att-href="'/library/book/%s' % book.id"
+                                       class="featured-book-card">
+
+                                        <div class="featured-book-cover">
+
+                                            <t t-if="book.image">
+                                                <img
+                                                    t-att-src="image_data_uri(book.image)"
+                                                    t-att-alt="book.name"/>
+                                            </t>
+
+                                            <t t-else="">
+                                                <div class="book-placeholder">
+                                                    <i class="fa fa-book"/>
+                                                </div>
+                                            </t>
+
+                                            <span class="book-card-arrow">
+                                                <i class="fa fa-arrow-up"/>
+                                            </span>
+                                        </div>
+
+                                        <div class="featured-book-info">
+                                            <span class="featured-category">
+                                                <t t-esc="book.category_id.name"/>
+                                            </span>
+
+                                            <h4>
+                                                <t t-esc="book.name"/>
+                                            </h4>
+
+                                            <p>
+                                                <t t-esc="book.author"/>
+                                            </p>
+                                        </div>
+
+                                    </a>
+
+                                </div>
+                            </t>
+
+                            <t t-if="not featured_books">
+                                <div class="col-12">
+                                    <p class="text-center">
+                                        Books will appear here once they
+                                        are published.
+                                    </p>
+                                </div>
+                            </t>
+
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Closing Banner -->
+                <section class="library-cta-section">
+                    <div class="container">
+                        <div class="library-cta">
+                            <div>
+                                <span class="library-eyebrow">
+                                    YOUR JOURNEY BEGINS
+                                </span>
+                                <h2>There is always one more book to love.</h2>
+                                <p>
+                                    Find your next favorite read in our library.
+                                </p>
+                            </div>
+
+                            <a href="/library"
+                               class="library-btn library-btn-light">
+                                Explore All Books
+                                <i class="fa fa-arrow-right ms-2"/>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </t>
+    </template>
+
+</odoo>

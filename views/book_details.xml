@@ -1,0 +1,141 @@
+<odoo>
+
+    <template id="website_book_details" name="Book Details Page">
+        <t t-call="website.layout">
+
+            <div id="wrap" class="oe_structure">
+
+                <section class="container py-5">
+
+                    <div class="mb-4">
+                        <a href="/library" class="btn btn-outline-secondary">
+                            <i class="fa fa-arrow-left me-2"/>
+                            Back to Library
+                        </a>
+                    </div>
+
+                    <div class="row g-5">
+
+                        <!-- Book Cover -->
+                        <div class="col-lg-5">
+
+                            <t t-if="book.image">
+                                <img
+                                    t-att-src="image_data_uri(book.image)"
+                                    t-att-alt="book.name"
+                                    class="img-fluid rounded shadow-sm w-100"
+                                    style="max-height: 550px; object-fit: contain;"
+                                />
+                            </t>
+
+                            <t t-else="">
+                                <div class="bg-light rounded d-flex
+                                            align-items-center justify-content-center"
+                                     style="height: 400px;">
+                                    <i class="fa fa-book fa-5x text-muted"/>
+                                </div>
+                            </t>
+
+                        </div>
+
+                        <!-- Book Information -->
+                        <div class="col-lg-7">
+
+                            <h1 class="display-5 fw-bold mb-3">
+                                <t t-esc="book.name"/>
+                            </h1>
+
+                            <h5 class="text-muted mb-4">
+                                By <t t-esc="book.author"/>
+                            </h5>
+
+                            <hr/>
+
+                            <div class="mb-3">
+                                <strong>Category:</strong>
+                                <span class="badge bg-light text-dark ms-2">
+                                    <t t-esc="book.category_id.name"/>
+                                </span>
+                            </div>
+
+                            <div class="mb-3">
+                                <strong>ISBN:</strong>
+                                <span class="ms-2">
+                                    <t t-esc="book.isbn"/>
+                                </span>
+                            </div>
+
+                            <div class="mb-3">
+                                <strong>Publication Year:</strong>
+                                <span class="ms-2">
+                                    <t t-esc="book.publish_year or 'Not specified'"/>
+                                </span>
+                            </div>
+
+                            <!-- Availability -->
+                            <div class="mb-4">
+
+                                <strong>Availability:</strong>
+
+                                <t t-if="book.copies_available > 0">
+                                    <span class="badge bg-success ms-2">
+                                        Available
+                                    </span>
+
+                                    <p class="text-muted mt-2">
+                                        <t t-esc="book.copies_available"/>
+                                        copies currently available.
+                                    </p>
+                                </t>
+
+                                <t t-else="">
+                                    <span class="badge bg-secondary ms-2">
+                                        Unavailable
+                                    </span>
+
+                                    <p class="text-muted mt-2">
+                                        No copies available at the moment.
+                                    </p>
+                                </t>
+
+                            </div>
+
+                            <hr/>
+
+                            <!-- Description -->
+                            <div class="mt-4">
+                                <h4 class="fw-bold mb-3">
+                                    About This Book
+                                </h4>
+
+                                <t t-if="book.description">
+                                    <p class="text-muted"
+                                       style="white-space: pre-line;">
+                                        <t t-esc="book.description"/>
+                                    </p>
+                                </t>
+
+                                <t t-else="">
+                                    <p class="text-muted">
+                                        No description available.
+                                    </p>
+                                </t>
+                            </div>
+
+                            <div class="alert alert-info mt-4">
+                                <i class="fa fa-info-circle me-2"/>
+                                To borrow this book, please visit the library desk.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </t>
+    </template>
+
+</odoo>
