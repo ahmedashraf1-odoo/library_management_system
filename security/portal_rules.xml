@@ -1,0 +1,43 @@
+<odoo>
+
+    <!-- Portal: Members can only access their own membership -->
+    <record id="portal_rule_library_member" model="ir.rule">
+        <field name="name">Portal: Own Library Membership</field>
+        <field name="model_id" ref="model_library_member"/>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="domain_force">
+            [('partner_id', '=', user.partner_id.id)]
+        </field>
+    </record>
+
+    <!-- Portal: Own Borrowings -->
+    <record id="portal_rule_library_borrowing" model="ir.rule">
+        <field name="name">Portal: Own Borrowings</field>
+        <field name="model_id" ref="model_library_borrowing"/>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="domain_force">
+            [('member_id.partner_id', '=', user.partner_id.id)]
+        </field>
+    </record>
+
+    <!-- Portal: Own Borrowing Lines -->
+    <record id="portal_rule_library_borrowing_line" model="ir.rule">
+        <field name="name">Portal: Own Borrowing Lines</field>
+        <field name="model_id" ref="model_library_borrowing_line"/>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="domain_force">
+            [('member_id.partner_id', '=', user.partner_id.id)]
+        </field>
+    </record>
+
+    <!-- Portal: Own Fines -->
+    <record id="portal_rule_library_fine" model="ir.rule">
+        <field name="name">Portal: Own Fines</field>
+        <field name="model_id" ref="model_library_fine"/>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="domain_force">
+            [('member_id.partner_id', '=', user.partner_id.id)]
+        </field>
+    </record>
+
+</odoo>

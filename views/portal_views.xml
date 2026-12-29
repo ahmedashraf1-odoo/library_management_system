@@ -1,0 +1,269 @@
+<odoo>
+
+    <template id="portal_library_dashboard" name="Library Portal Dashboard">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4">
+
+                <h2>My Library</h2>
+
+                <t t-if="not member">
+                    <div class="alert alert-info mt-3">
+                        No library membership is linked to your account.
+                        Please contact the library.
+                    </div>
+                </t>
+
+                <t t-else="">
+                    <div class="card my-4">
+                        <div class="card-body">
+                            <h4>Membership Information</h4>
+
+                            <p><strong>Member Name:</strong>
+                                <span t-esc="member.name"/>
+                            </p>
+
+                            <p><strong>Member Number:</strong>
+                                <span t-esc="member.member_no"/>
+                            </p>
+
+                            <p><strong>Membership Status:</strong>
+                                <span t-esc="member.state"/>
+                            </p>
+
+                            <p><strong>Membership Expiry:</strong>
+                                <span t-esc="member.end_membership or 'Not specified'"/>
+                            </p>
+
+                            <p><strong>Maximum Books:</strong>
+                                <span t-esc="member.books_max"/>
+                            </p>
+
+                            <p><strong>Currently Borrowed:</strong>
+                                <span t-esc="member.borrowed_count"/>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5>Unpaid Fines</h5>
+                                    <h3 t-esc="unpaid_fines_total"/>
+                                    <p class="text-muted mb-0">
+                                        <span t-esc="unpaid_fines_count"/>
+                                        unpaid fine(s)
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5>My Borrowings</h5>
+                                    <a href="/my/library/borrowings"
+                                       class="btn btn-primary">
+                                        View Borrowing History
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4>Recent Borrowings</h4>
+
+                    <t t-if="borrowings">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Reference</th>
+                                        <th>Borrow Date</th>
+                                        <th>Due Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="borrowings" t-as="borrowing">
+                                        <td t-esc="borrowing.name"/>
+                                        <td t-esc="borrowing.borrow_date"/>
+                                        <td t-esc="borrowing.due_date"/>
+                                        <td t-esc="borrowing.state"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+
+                    <t t-else="">
+                        <p class="text-muted">
+                            You don't have any borrowing records yet.
+                        </p>
+                    </t>
+
+                    <a href="/my/library/fines"
+                       class="btn btn-outline-primary mt-3">
+                        View My Fines
+                    </a>
+                </t>
+            </div>
+        </t>
+    </template>
+
+
+    <template id="portal_library_borrowings" name="Library Borrowing History">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4">
+
+                <h2>My Borrowing History</h2>
+
+                <t t-if="not member">
+                    <div class="alert alert-info">
+                        No library membership is linked to your account.
+                    </div>
+                </t>
+
+                <t t-else="">
+                    <t t-if="borrowings">
+                        <div class="table-responsive mt-4">
+                            <table class="table table-hover table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Reference</th>
+                                        <th>Borrow Date</th>
+                                        <th>Due Date</th>
+                                        <th>Return Date</th>
+                                        <th>Books Count</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr t-foreach="borrowings" t-as="borrowing">
+                                        <td t-esc="borrowing.name"/>
+                                        <td t-esc="borrowing.borrow_date"/>
+                                        <td t-esc="borrowing.due_date"/>
+                                        <td t-esc="borrowing.return_date or '-'"/>
+                                        <td t-esc="borrowing.books_count"/>
+                                        <td t-esc="borrowing.state"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+
+                    <t t-else="">
+                        <div class="alert alert-info mt-3">
+                            You don't have any borrowing records yet.
+                        </div>
+                    </t>
+                </t>
+
+                <a href="/my/library"
+                   class="btn btn-secondary mt-3">
+                    Back to Dashboard
+                </a>
+
+            </div>
+        </t>
+    </template>
+
+
+
+
+    <template id="portal_library_fines" name="Library Fines">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4">
+
+                <h2>My Fines</h2>
+
+                <t t-if="not member">
+                    <div class="alert alert-info">
+                        No library membership is linked to your account.
+                    </div>
+                </t>
+
+                <t t-else="">
+                    <div class="card my-4">
+                        <div class="card-body">
+                            <h5>Total Unpaid Fines</h5>
+                            <h3 t-esc="unpaid_fines_total"/>
+                            <p class="text-muted mb-0">
+                                Fines must be paid at the library desk.
+                            </p>
+                        </div>
+                    </div>
+
+                    <t t-if="fines">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Fine Reference</th>
+                                        <th>Borrowing</th>
+                                        <th>Days Late</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Payment Date</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr t-foreach="fines" t-as="fine">
+                                        <td t-esc="fine.name"/>
+                                        <td t-esc="fine.borrowing_id.name"/>
+                                        <td t-esc="fine.days_late"/>
+                                        <td t-esc="fine.amount"/>
+                                        <td t-esc="fine.state"/>
+                                        <td t-esc="fine.date_paid or '-'"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+
+                    <t t-else="">
+                        <div class="alert alert-success">
+                            You don't have any fines.
+                        </div>
+                    </t>
+                </t>
+
+                <a href="/my/library"
+                   class="btn btn-secondary mt-3">
+                    Back to Dashboard
+                </a>
+
+            </div>
+        </t>
+    </template>
+
+
+
+
+    <template id="portal_my_home_library_borrowings"
+              inherit_id="portal.portal_my_home"
+              name="My Library Borrowings">
+
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">My Borrowings</t>
+                <t t-set="url" t-value="'/my/library/borrowings'"/>
+                <t t-set="text">View your library borrowing history</t>
+                <t t-set="config_card" t-value="True"/>
+            </t>
+
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">My Library Dashboard</t>
+                <t t-set="url" t-value="'/my/library'"/>
+                <t t-set="text">View your membership information, recent borrowings and fines</t>
+                <t t-set="config_card" t-value="True"/>
+             </t>
+
+        </xpath>
+
+    </template>
+
+</odoo>
