@@ -16,9 +16,9 @@ class BorrowingLine(models.Model):
 
 
     # CHECK-BOOK: match names and types with library.book, then uncomment
-    # author = fields.Char(related='book_id.author')
-    # category_id = fields.Many2one(related='book_id.category_id')
-    # isbn = fields.Char(related='book_id.isbn')
+    author = fields.Char(related='book_id.author')
+    category_id = fields.Many2one(related='book_id.category_id')
+    isbn = fields.Char(related='book_id.isbn')
 
 
     _sql_constraints = [
