@@ -1,3 +1,5 @@
+from dateutil.relativedelta import relativedelta
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
@@ -12,7 +14,7 @@ class Member(models.Model):
     email = fields.Char(string='Email',required=True)
     phone = fields.Char(string='Phone',required=True)
     date_join = fields.Date(string='Join Date', default=fields.Date.context_today,readonly=True)
-    end_membership = fields.Date(string='Membership Ends')
+    end_membership = fields.Date(string='Membership Ends',default=lambda self: fields.Date.context_today(self) + relativedelta(years=1))
     books_max = fields.Integer(string='Max Books', readonly=True,
                                default=lambda self: self._default_books_max())
     active = fields.Boolean(default=True)
