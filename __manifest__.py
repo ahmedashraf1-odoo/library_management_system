@@ -15,6 +15,7 @@
         'data/website_menu_data.xml',
         'data/sequence_borrowing.xml',
         'data/sequence_fine.xml',
+        'data/sequence_member.xml',
         'data/settings_data.xml',
         'data/cron_reminder.xml',
         'data/mail_template.xml',
