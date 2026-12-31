@@ -6,9 +6,11 @@ class Book(models.Model):
     _name = "library.book"
     _description = "Library Book"
     _order = "name asc"
+    _inherit = ['mail.thread', 'mail.activity.mixin']
+
 
     # === CORE FIELDS ===
-    name = fields.Char(string="Book Title", required=True, index=True)
+    name = fields.Char(string="Book Title", required=True, index=True,tracking=1)
     isbn = fields.Char(string="ISBN", copy=False, required=True)
     author = fields.Char(string="Author", required=True)
     publish_year = fields.Integer(string="Publish Year")
@@ -24,7 +26,7 @@ class Book(models.Model):
         index=True,
     )
     # === COPIES ===
-    total_copies = fields.Integer(string="Total Copies", default=1, required=True)
+    total_copies = fields.Integer(string="Total Copies", default=1, required=True,tracking=1)
     borrowed_copies = fields.Integer(
         string="Borrowed Copies", compute="_compute_copies", store=True
     )

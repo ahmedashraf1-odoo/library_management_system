@@ -25,12 +25,6 @@
                     <strong t-out="format_amount(fine, object.env.company.currency_id)"/>
                     per book per day.
                 </p>
-                <p>
-                    <a t-att-href="object.get_portal_url()"
-                       style="background-color:#017e84; color:#ffffff; padding:8px 16px; text-decoration:none; border-radius:4px;">
-                        View my borrowing
-                    </a>
-                </p>
             </div>
         </field>
     </record>

@@ -6,6 +6,7 @@ class Fine(models.Model):
     _name = 'library.fine'
     _description = 'Library Fine'
     _order = 'id desc'
+    _inherit = ['mail.thread', 'mail.activity.mixin']
 
 
     name = fields.Char(string='Fine', readonly=True, copy=False, default='New')
@@ -21,7 +22,7 @@ class Fine(models.Model):
     amount = fields.Float(string='Amount', compute='_compute_amount', store=True)
     state = fields.Selection(
         [('unpaid', 'Unpaid'), ('paid', 'Paid'), ('waived', 'Waived')],
-        default='unpaid', required=True, readonly=True, copy=False)
+        default='unpaid', required=True, readonly=True, copy=False,tracking=1)
     date_paid = fields.Date(string='Date Paid', readonly=True, copy=False)
     note = fields.Text(string='Reason')
 

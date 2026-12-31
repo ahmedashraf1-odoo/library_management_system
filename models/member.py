@@ -7,13 +7,14 @@ from odoo.exceptions import UserError, ValidationError
 class Member(models.Model):
     _name = 'library.member'
     _description = 'Library Member'
+    _inherit = ['mail.thread', 'mail.activity.mixin']
 
     # === Core Fields ===
-    name = fields.Char(string='Name', required=True)
+    name = fields.Char(string='Name', required=True,tracking=1)
     member_no = fields.Char(string='Member No.', readonly=True, copy=False)
-    email = fields.Char(string='Email',required=True)
+    email = fields.Char(string='Email',required=True,tracking=1)
     phone = fields.Char(string='Phone',required=True)
-    date_join = fields.Date(string='Join Date', default=fields.Date.context_today,readonly=True)
+    date_join = fields.Date(string='Join Date', default=fields.Date.context_today,readonly=True,tracking=1)
     end_membership = fields.Date(string='Membership Ends',default=lambda self: fields.Date.context_today(self) + relativedelta(years=1))
     books_max = fields.Integer(string='Max Books', readonly=True,
                                default=lambda self: self._default_books_max())
@@ -51,16 +52,16 @@ class Member(models.Model):
                 lambda b: b.state in ('borrowed', 'overdue'))
             record.borrowed_count = len(current.line_ids)
 
-    def _compute_unpaid_fine_total(self):
-        # Temporary: finish this after the fine model is ready
-        for record in self:
-            record.unpaid_fine_total = 0.0
-#
-    # @api.depends('borrowing_ids.fine_ids.state', 'borrowing_ids.fine_ids.amount')
     # def _compute_unpaid_fine_total(self):
+    #     # Temporary: finish this after the fine model is ready
     #     for record in self:
-    #         unpaid = record.borrowing_ids.fine_ids.filtered(lambda f: f.state == 'unpaid')
-    #         record.unpaid_fine_total = sum(unpaid.mapped('amount'))
+    #         record.unpaid_fine_total = 0.0
+#
+    @api.depends('borrowing_ids.fine_ids.state', 'borrowing_ids.fine_ids.amount')
+    def _compute_unpaid_fine_total(self):
+        for record in self:
+            unpaid = record.borrowing_ids.fine_ids.filtered(lambda f: f.state == 'unpaid')
+            record.unpaid_fine_total = sum(unpaid.mapped('amount'))
 
     # === CRUD ===
     @api.model_create_multi

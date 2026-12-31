@@ -16,7 +16,7 @@
                             invisible="state != 'draft'"/>
                     <button name="action_reset_draft" string="Reset to Draft"
                             type="object" invisible="state != 'cancelled'"/>
-
+                    <button name="%(library_management_system.action_report_borrowing_slip)d" string="Print Slip" type="action" class="oe_highlight" invisible="state == 'draft'"/>
                     <field name="state" widget="statusbar"
                            statusbar_visible="draft,borrowed,overdue,returned"/>
                 </header>
